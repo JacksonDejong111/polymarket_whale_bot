@@ -1,0 +1,34 @@
+[Unit]
+Description=Polymarket paper-trading rebalance (re-rank the followed wallets)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=papertrader
+Group=papertrader
+WorkingDirectory=/opt/papertrader
+EnvironmentFile=/opt/papertrader/.env
+ExecStart=/opt/papertrader/venv/bin/python /opt/papertrader/rebalance.py --apply
+
+# The job is resumable, so a kill mid-run costs progress but not correctness.
+TimeoutStartSec=10800
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=papertrader-rebalance
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/papertrader/data /opt/papertrader/logs /opt/papertrader/wallets.json /opt/papertrader/wallets_history
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=

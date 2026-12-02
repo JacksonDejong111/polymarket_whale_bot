@@ -1,0 +1,4 @@
+# The bot uses only the standard library. tzdata is needed for zoneinfo on
+# Windows and on slim Linux images that ship without the IANA database; on a
+# normal Linux VPS it is already present and this is a no-op.
+tzdata>=2024.1

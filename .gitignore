@@ -1,0 +1,60 @@
+# Secrets and local settings. Only the template is shared.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Databases and data: the research database alone is 22 GB, and the paper
+# ledger and server snapshots are personal run data.
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+data/
+papertrader/data/
+exports/
+reports/*.json
+papertrader/panel.txt
+papertrader/wallets_history/
+*.csv
+*.xlsx
+*.parquet
+*.feather
+*.zip
+*.tar.gz
+*.tgz
+*.bundle
+
+# Logs
+logs/
+*.log
+
+# Model files
+models/
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+*.safetensors
+
+# Personal deployment runbooks: server address and local paths
+papertrader/DEPLOY-*.md
+
+# Tooling
+.claude/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

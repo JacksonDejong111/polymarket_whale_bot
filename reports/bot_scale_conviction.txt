@@ -1,0 +1,27 @@
+  phase offset  0 done  (    3s, 5,074 first orders looked up)
+  phase offset 10 done  (    6s, 5,735 first orders looked up)
+  phase offset 20 done  (    9s, 6,155 first orders looked up)
+  phase offset 30 done  (   12s, 6,501 first orders looked up)
+  phase offset 40 done  (   16s, 6,939 first orders looked up)
+  phase offset 50 done  (   20s, 7,259 first orders looked up)
+
+BOT SIZING: 3% of their stake, capped per trade; slippage 4.3%; 10 wallets, 180-day ranking on settled outcomes, both skip rules; 6 schedule phase(s); dollars per 61 days
+
+                                      their $  bot ret   staked    gross      NET  worst phase  worst 61d  capped pos/fold  beats live
+--------------------------------------------------------------------------------------------------------------------------------------
+recommended, $500 cap (doc's row)      14.02%   10.74%   32,395   +3,415   +1,938       +1,124     -3,561      6%      298         0/6
+recommended, $1,000 cap                14.02%   12.02%   37,746   +4,480   +2,739       +1,775     -2,821      2%      298         1/6
++ 7-day settle window = LIVE BOT       15.68%   13.93%   32,143   +4,362   +2,857       +2,016     -2,500      2%      224            
+live + first order >= 1x median        17.57%   15.59%   26,720   +4,065   +2,796       +2,166     -3,002      4%      128         2/6
+live + first order >= 2x median        19.43%   17.88%   21,453   +3,723   +2,685       +2,134     -3,672      5%       83         2/6
+live + first order >= 5x median        21.21%   18.21%   12,800   +2,273   +1,651       +1,010     -2,436     11%       35         0/6
+live + >= 5x median, $500 cap          21.21%   15.32%   10,203   +1,486   +1,004         +409     -2,589     22%       35         0/6
+
+NET per 61-day fold, by schedule phase:
+  recommended, $500 cap (doc's row)      +2,190   +1,124   +1,762   +2,084   +2,111   +2,359
+  recommended, $1,000 cap                +3,316   +1,775   +2,665   +3,139   +2,547   +2,993
+  + 7-day settle window = LIVE BOT       +3,355   +2,016   +2,903   +3,237   +2,748   +2,885
+  live + first order >= 1x median        +3,407   +2,166   +2,788   +3,064   +2,577   +2,776
+  live + first order >= 2x median        +2,999   +2,134   +2,908   +3,147   +2,389   +2,534
+  live + first order >= 5x median        +2,482   +1,010   +1,907   +1,858   +1,031   +1,621
+  live + >= 5x median, $500 cap          +1,683     +409   +1,130   +1,098     +679   +1,027

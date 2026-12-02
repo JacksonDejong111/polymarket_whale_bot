@@ -1,0 +1,37 @@
+{
+ "generated": "2026-09-14T22:17:18Z",
+ "source": "rerank.py",
+ "window": [
+  "2026-03-12",
+  "2026-09-08"
+ ],
+ "rule": "the selected wallets lost money on it in the window, with at least 1% of copyable capital and 15 positions behind it",
+ "positions_considered": 2466,
+ "skip": {
+  "bun": {
+   "pnl": -89905.91,
+   "capital": 198869.32,
+   "positions": 21
+  },
+  "mls": {
+   "pnl": -44546.59,
+   "capital": 352015.32,
+   "positions": 50
+  },
+  "nhl": {
+   "pnl": -89432.68,
+   "capital": 417795.02,
+   "positions": 77
+  },
+  "sea": {
+   "pnl": -13033.52,
+   "capital": 211634.94,
+   "positions": 22
+  },
+  "ucl": {
+   "pnl": -31697.74,
+   "capital": 317103.14,
+   "positions": 25
+  }
+ }
+}

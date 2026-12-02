@@ -1,0 +1,14 @@
+[Unit]
+Description=Re-rank the followed wallets every two months
+# Only needed if AUTO_REBALANCE=0 in .env. By default the bot schedules its own
+# rebalance and this timer should stay disabled -- running both would start two
+# rebalances at once.
+
+[Timer]
+OnCalendar=*-01,03,05,07,09,11-01 04:00:00
+Persistent=true
+RandomizedDelaySec=1800
+Unit=papertrader-rebalance.service
+
+[Install]
+WantedBy=timers.target

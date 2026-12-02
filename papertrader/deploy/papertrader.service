@@ -1,0 +1,49 @@
+[Unit]
+Description=Polymarket paper-trading monitor (read-only, no order placement)
+Documentation=file:/opt/papertrader/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=papertrader
+Group=papertrader
+WorkingDirectory=/opt/papertrader
+EnvironmentFile=/opt/papertrader/.env
+ExecStart=/opt/papertrader/venv/bin/python /opt/papertrader/bot.py
+
+# The bot finishes its current cycle on SIGTERM, so give it room rather than
+# killing it mid-write to the ledger.
+KillSignal=SIGTERM
+TimeoutStopSec=90
+
+Restart=always
+RestartSec=15
+# If it crash-loops, back off instead of hammering the API.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=papertrader
+
+# Hardening. This process only needs to read public HTTP and write its own
+# SQLite file; nothing here should be able to touch the rest of the box.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/papertrader/data /opt/papertrader/logs
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
